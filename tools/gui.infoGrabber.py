@@ -6,7 +6,7 @@ try:
     from bs4 import BeautifulSoup as bs
 
 except Exception:
-    input('some required libraries are missing. would you like install them now? (y/n)\n').strip().lower()
+    print('some required libraries are missing. would you like install them now? (y/n)\n')
     Q = input('').strip().lower()
     
     if Q == 'y':
@@ -35,7 +35,6 @@ root.resizable(False,False)
 lb = CTkLabel(root, text='Info Grabber', text_color='purple', font=('arial', 16, 'bold'))
 lb.pack()
 
-frame = CTkFrame(root, width=685)
 
 txtbx = CTkTextbox(root, width=560, height=360, corner_radius=50, border_color='purple', fg_color='black', border_width=5)
 txtbx.place(x=20 , y=90)
@@ -66,24 +65,20 @@ def scan():
         status = txtbx.insert('end', f'status : {qrl.status_code}\n')
         server = txtbx.insert('end', f'server : {qrl.headers.get("Server", "not found")}\n')
         srsd = txtbx.insert('end', f'server speed : {qrl.elapsed.total_seconds()}\n')
-        ltue = txtbx.insert('end', f'latest update : {qrl.headers.get('Last-Modified', 'not found')}\n')
-        ft = txtbx.insert('end', f'file type : {qrl.headers.get('Content-Type', '[yellow]not found')}\n')
+        ltue = txtbx.insert('end', f'latest update : {qrl.headers.get("Last-Modified", "not found")}\n')
+        ft = txtbx.insert('end', f'file type : {qrl.headers.get("Content-Type", "[yellow]not found")}\n')
         if not url.endswith('/'):
               url = url + '/robots.txt'
-              qrl2 = clude.get(url)
-              if qrl2.status_code > 299:
-                    txtbx.insert('end', 'robots.txt : False\n')
-              if qrl2.status_code < 300:
-                    txtbx.insert('end', 'robots.txt : True\n')
         elif url.endswith('/'):
               url = url + 'robots.txt'
-              qrl2 = clude.get(url)
-              if qrl2.status_code > 299:
-                    txtbx.insert('end','robots.txt : False\n')
-              if qrl2.status_code < 300:
-                    txtbx.insert('end', 'robots.txt : Ture\n')
+        
+        qrl2 = clude.get(url)
+        if qrl2.status_code > 299:
+              txtbx.insert('end', 'robots.txt : False\n')
+        elif qrl2.status_code < 300:
+              txtbx.insert('end', 'robots.txt : True\n')
         else:
-              txtbx.insert('end','error')
+              txtbx.insert('end', 'error')
         url = url.replace('http://', '').replace('https://', '')
         url = url.split('/')[0]
         IP = txtbx.insert('end', f'IP : {socket.gethostbyname(url)} (The IP  might belong to the server, not website itself)')
@@ -101,7 +96,7 @@ def abt(choice2):
           abtnew = CTkTextbox(new, width=300, height=180, fg_color='black', bg_color='purple',border_color='purple', border_width=4)
           abtnew.place(x=1, y=1)
           abtnew.insert('end', 'A lightweight OSINT and Web Scraping utility featuring a modern Graphical User Interface (GUI). This tool is designed to safely bypass security challenges like Cloudflare to extract and analyze essential website infrastructure data, including server details, response latency, robots.txt status, and active server IP resolution.')
-     elif choice2 == 'about doveloper':
+     elif choice2 == 'about developer':
           new2 = CTkToplevel(root)
           new2.geometry('270x150')
           new2.resizable(False, False)
@@ -126,7 +121,7 @@ er.place(x=20, y=45)
 op = CTkOptionMenu(root,values=['dark', 'light', 'system'], width=50, height=18, fg_color='black', text_color='purple', button_color='purple', command=(options1), corner_radius=10, dropdown_fg_color='black', dropdown_text_color='purple', dropdown_font=('arial', 14, 'bold') , button_hover_color='gray')
 op.place(x=10, y=10)
 
-op2 = CTkOptionMenu(root, values=['about tool', 'about doveloper'], command=abt, width=45 , height=18, fg_color='black', text_color='purple', button_color='purple', corner_radius=10)
+op2 = CTkOptionMenu(root, values=['about tool', 'about developer'], command=abt, width=45 , height=18, fg_color='black', text_color='purple', button_color='purple', corner_radius=10)
 op2.place(x=560,y=10)
 
 ent = CTkButton(root, width=80, height=30, fg_color='black', border_color='purple', text='scan', text_color='purple', corner_radius=10, border_width=3, hover_color='gray', command=scan)

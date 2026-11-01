@@ -2,9 +2,8 @@ import turtle as t
 
 t.pencolor('red')
 t.bgcolor('#1e1e1e')
-t.speed(1)
+t.speed(0)
 t.hideturtle()
-
 
 t.fillcolor('red')
 
