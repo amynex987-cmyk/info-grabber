@@ -13,13 +13,15 @@ except Exception:
         try:
                     try:
                         import os
-                        os.system('pip install requests rich cloudscraper beautifulsoup4 pyfiglet')
+                        os.system('pip install requests cloudscraper beautifulsoup4 customtkinter')
+                         print("restart app please.")
                     except Exception:
                         print('error.')
                     
         except Exception:
             import os
-            os.system('python -m pip install requests rich cloudscraper beautifulsoup4 pyfiglet')
+            os.system('python -m pip install requests cloudscraper beautifulsoup4 customtkinter')
+            print("restart app please.")
     elif Q == 'n':
         print('ok')
         exit()
